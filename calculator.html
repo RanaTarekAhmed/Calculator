@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Calculator Container */
+        .calculator {
+        width: 260px;
+        background: #f2f2f2;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        }
+
+        /* Display */
+        .display {
+        background: #222;
+        color: white;
+        font-size: 2.5rem;
+        text-align: right;
+        padding: 15px;
+        height: 70px;
+        box-sizing: border-box;
+        }
+
+        /* Buttons Grid */
+        .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-gap: 1px;
+        background: #ddd;
+        }
+
+        /* General Button Style */
+        button {
+        background: white;
+        border: none;
+        font-size: 1.4rem;
+        padding: 20px;
+        cursor: pointer;
+        transition: background 0.2s ease;
+        }
+
+        button:hover {
+        background: #f1f1f1;
+        }
+
+        /* Operators */
+        button.op {
+        background: #e9e9e9;
+        font-weight: bold;
+        }
+
+        /* Equal Button */
+        button.equal {
+        background: #ff6a33;
+        color: white;
+        grid-row: span 4; /* Make it tall like in the image */
+        font-size: 1.6rem;
+        }
+
+        /* Special Button (CE, . , 0) */
+        button.special {
+        background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+    <div class="display" id="cal"><span></span></div>
+    <div class="buttons">
+        <button class="op" onclick="onshow('+')">+</button>
+        <button class="op" onclick="onshow('-')">-</button>
+        <button class="op" onclick="onshow('x')">×</button>
+        <button class="op" onclick="onshow('/')">÷</button>
+        <button onclick="onshow('7')">7</button>
+        <button onclick="onshow('8')">8</button>
+        <button onclick="onshow('9')">9</button>
+        <button class="equal" onclick="equal()">=</button>
+        <button onclick="onshow('4')">4</button>
+        <button onclick="onshow('5')">5</button>
+        <button onclick="onshow('6')">6</button>
+        <button onclick="onshow('1')">1</button>
+        <button onclick="onshow('2')">2</button>
+        <button onclick="onshow('3')">3</button>
+        <button onclick="onshow('0')">0</button>
+        <button class="special" onclick="onshow('.')">.</button>
+        <button class="special" onclick="clearAll()">CE</button>
+    </div>
+    </div>
+    <script>
+        let nums = ""
+        let cal = document.getElementById("cal")
+
+        function onshow(x){
+            nums += x;
+            console.log(nums)
+            cal.innerHTML = nums
+        }
+
+        
+    function equal(){
+        let first = ""
+        let second = ""
+        let oper = ""
+        let foundOp = false;
+        for (let i = 0; i < nums.length; i++) {
+            let ch = nums[i];
+            if (ch === '+' || ch === '-' || ch === 'x' || ch === '/' || ch === '÷') {
+                oper = ch;
+                foundOp = true;
+                continue;
+            }
+            if (!foundOp) {
+                first += ch;
+            } else {
+                second += ch; 
+            }
+        }
+        let result = 0;
+        let n1 = parseFloat(first);
+        let n2 = parseFloat(second);
+        if (oper === '+') {
+            result = n1 + n2;
+        } else if (oper === '-') {
+            result = n1 - n2;
+        } else if (oper === 'x') {
+            result = n1 * n2;
+        } else if (oper === '/' || oper === '÷') {
+            result = n1 / n2;
+        }
+        cal.innerHTML = result;
+        nums = result.toString();
+    }
+    function clearAll(){
+            nums = ""
+            cal.innerHTML = ""
+        }
+    </script>
+</body>
+</html>
